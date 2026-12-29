@@ -15,6 +15,9 @@
     "memory"
   ],
   "icon": "./assets/logo.svg",
+  "bin": {
+    "amem": "./cli/main.mjs"
+  },
   "main": "./dsh/lib/index.js",
   "exports": {
     ".": "./dsh/lib/index.js",
@@ -25,6 +28,7 @@
   },
   "files": [
     "core",
+    "cli",
     "dsh/lib",
     "dsh/cordis.patch.yml",
     "dsh/locale/*.json",
@@ -113,9 +117,10 @@
     "typecheck": "tsc --noEmit -p tsconfig.pi.json && tsc --noEmit -p dsh/tsconfig.json && tsc --noEmit -p dsh/tsconfig.client.json",
     "smoke:dsh": "node scripts/smoke-dsh-client.mjs",
     "test:core": "node --test test/core.test.mjs",
+    "test:cli": "node --test test/cli.test.mjs",
     "test:agy": "node --test test/agy.test.mjs",
     "test:pi": "node --import tsx --test test/pi*.test.ts",
     "test:dsh": "node --test test/dsh.test.mjs",
-    "test": "npm run test:core && npm run test:agy && npm run test:pi && npm run test:dsh && npm run smoke:dsh"
+    "test": "npm run test:core && npm run test:cli && npm run test:agy && npm run test:pi && npm run test:dsh && npm run smoke:dsh"
   }
 }

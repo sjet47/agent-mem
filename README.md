@@ -65,6 +65,22 @@ Provides:
 - `/memory` and `/memory path` commands + Web UI `shell.overlay` browser panel and session header button (`/api/agent-mem/*`)
 - Host `Config`: `enabled`, `snapshotMaxChars`, `maxBodyBytes`, `memoryRefresh`, `memoryRefreshMaxChars`
 
+### Standalone CLI / TUI (`amem`)
+
+Zero extra dependencies — runs directly on Node ESM:
+
+```bash
+# Local symlink onto PATH
+ln -s /home/sjet/repo/agent-mem/cli/main.mjs ~/.local/bin/amem
+
+# Or install globally via npm
+npm install -g github:sjet47/agent-mem
+```
+
+Provides:
+- Interactive full-screen TUI (`amem` for current git project, `amem --all` to pick across all projects): fuzzy filter, `metadata.type` / size / age columns, Markdown detail view, `$VISUAL`/`$EDITOR` editing (`Enter`/`e`/`Ctrl+E`), new memory scaffolding (`Ctrl+N`), `MEMORY.md` editing (`Ctrl+O`), one-key orphan indexing (`Ctrl+A`), double-`Ctrl+D` atomic delete, and cross-project switcher (`Ctrl+P`).
+- Non-interactive subcommands: `amem list`, `amem projects`, `amem search <query> [--all]`, `amem show <slug>`, `amem edit <slug|index>`, `amem new <slug>`, `amem rm <slug>`, `amem path`, `amem doctor [--all] [--strict]`.
+
 ## Repository Structure
 
 ```text
@@ -73,13 +89,14 @@ agent-mem/
 ├── hooks.json                        # Antigravity lifecycle hooks -> agy/hook.mjs
 ├── sidecars/memory_panel/            # Antigravity auxiliary-pane Memory sidecar
 ├── assets/logo.svg                   # Shared plugin icon (agy + dsh)
-├── package.json                      # Shared pi + dsh package manifest
-├── core/                             # Single source of truth (pure Node ESM + .d.ts)
+├── package.json                      # Shared pi + dsh + amem bin manifest
+├── core/                             # Single source of truth (pure Node ESM + .d.mts)
+├── cli/                              # Standalone `amem` CLI & full-screen TUI
 ├── agy/                              # Antigravity hook runner & session state
 ├── pi/                               # Pi extension + TUI /memory overlay
 ├── dsh/                              # DSH Cordis Host plugin, Web client & built lib/
 ├── scripts/                          # DSH build & client SSR smoke test
-└── test/                             # Unit & integration tests for core, agy, pi, dsh
+└── test/                             # Unit & integration tests for core, cli, agy, pi, dsh
 ```
 
 ## Development
