@@ -7,5 +7,5 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["pi/**/*.ts", "test/pi.test.ts"]
+  "include": ["pi/**/*.ts", "test/pi*.test.ts"]
 }
