@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "title": "Agent Memory",
+    "description": "Project-level file-based memory shared across Claude Code, Antigravity, pi, and DeepSeek Harness, with between-turn refresh and a memory browser."
+  },
+  "action": {
+    "label": "Memory",
+    "title": "Project memory shared with Claude Code, agy, and pi"
+  },
+  "dialog": {
+    "title": "Memory",
+    "subtitle": "{label} · {count} topics · shared with Claude Code, agy, and pi",
+    "search": "Search title, file, hook or description",
+    "disabled": "agent-mem is disabled in this profile.",
+    "empty": "No memories for this project yet.",
+    "emptyHint": "Ask the agent to remember something, and it appears here.",
+    "noMatch": "No memories match.",
+    "select": "Select a memory to read it.",
+    "loading": "Loading…",
+    "close": "Close",
+    "refresh": "Refresh",
+    "copyPath": "Copy path",
+    "copied": "Copied",
+    "delete": "Delete",
+    "deleteConfirm": "Delete “{title}”?",
+    "deleteHint": "Removes the file and its MEMORY.md line.",
+    "cancel": "Cancel",
+    "missing": "missing",
+    "unindexed": "{file} (unindexed)",
+    "openFailed": "Cannot open {file}",
+    "deleteFailed": "Delete failed ({status})",
+    "listFailed": "Cannot load memories ({status})",
+    "bodyFailed": "Cannot read {file}",
+    "ageMinutes": "{count}m",
+    "ageHours": "{count}h",
+    "ageDays": "{count}d",
+    "ageMonths": "{count}mo",
+    "modified": "modified {date} ({age})",
+    "noType": "no type",
+    "noFrontmatter": "no frontmatter",
+    "description": "Recall description"
+  }
+}

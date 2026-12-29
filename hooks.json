@@ -1,0 +1,25 @@
+{
+  "agent-mem": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node ./agy/hook.mjs SessionStart",
+        "timeout": 10
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node ./agy/hook.mjs PreInvocation",
+        "timeout": 10
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node ./agy/hook.mjs Stop",
+        "timeout": 10
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+# agent-mem bundle patch for dsh: Host memory injection, refresh, and routes;
+# the Web browser panel is declared through package.json `dsh.client`.
+- insert:
+    - id: agent-mem
+      name: agent-mem

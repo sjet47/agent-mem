@@ -1,0 +1,121 @@
+{
+  "name": "agent-mem",
+  "version": "0.1.0",
+  "description": "Shared project-level file-based memory plugin across Antigravity (agy), pi, and DeepSeek Harness (dsh), compatible with Claude Code's auto-memory format.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sjet47/agent-mem.git"
+  },
+  "keywords": [
+    "pi-package",
+    "dsh-plugin",
+    "antigravity-plugin",
+    "memory"
+  ],
+  "icon": "./assets/logo.svg",
+  "main": "./dsh/lib/index.js",
+  "exports": {
+    ".": "./dsh/lib/index.js",
+    "./client": "./dsh/lib/client.js",
+    "./locale/*.json": "./dsh/locale/*.json",
+    "./icon": "./assets/logo.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "core",
+    "dsh/lib",
+    "dsh/cordis.patch.yml",
+    "dsh/locale/*.json",
+    "assets/logo.svg",
+    "README.md"
+  ],
+  "pi": {
+    "extensions": [
+      "./pi/index.ts"
+    ],
+    "skills": []
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./dsh/cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-commands",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-session"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": "^0.2.1-rc.3"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "3.18.5"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-agent-core": "*",
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  },
+  "peerDependenciesMeta": {
+    "@earendil-works/pi-agent-core": {
+      "optional": true
+    },
+    "@earendil-works/pi-ai": {
+      "optional": true
+    },
+    "@earendil-works/pi-coding-agent": {
+      "optional": true
+    },
+    "@earendil-works/pi-tui": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.0.5",
+    "@deepseek-ai/dsh-agent": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-client-connection": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-client-locale": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-client-store": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-client-ui-commands": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-client-ui-conversation": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-client-ui-input-trigger": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-client-ui-primitives": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-client-ui-renderer": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-client-ui-session": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-client-ui-slots": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-commands": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-llm": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-session": "0.2.1-rc.3",
+    "@deepseek-ai/dsh-system-prompt": "0.2.1-rc.3",
+    "@earendil-works/pi-agent-core": "^1.0.0",
+    "@earendil-works/pi-ai": "^1.0.0",
+    "@earendil-works/pi-coding-agent": "^1.0.0",
+    "@earendil-works/pi-tui": "^1.0.0",
+    "@types/node": "^22.13.10",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tsx": "^4.23.1",
+    "typescript": "^5.8.2"
+  },
+  "scripts": {
+    "build": "node scripts/build-dsh.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.pi.json && tsc --noEmit -p dsh/tsconfig.json && tsc --noEmit -p dsh/tsconfig.client.json",
+    "smoke:dsh": "node scripts/smoke-dsh-client.mjs",
+    "test:core": "node --test test/core.test.mjs",
+    "test:agy": "node --test test/agy.test.mjs",
+    "test:pi": "node --import tsx --test test/pi.test.ts",
+    "test:dsh": "node --test test/dsh.test.mjs",
+    "test": "npm run test:core && npm run test:agy && npm run test:pi && npm run test:dsh && npm run smoke:dsh"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "agent-mem",
+  "displayName": "Agent Memory",
+  "version": "0.1.0",
+  "description": "Shared project-level file-based memory across Claude Code, Antigravity, pi, and DeepSeek Harness, with between-turn MEMORY.md refresh and a right sidebar Memory panel.",
+  "logo": "assets/logo.svg",
+  "author": "sjet",
+  "repository": "https://github.com/sjet47/agent-mem",
+  "license": "MIT"
+}
