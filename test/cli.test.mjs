@@ -229,10 +229,39 @@ describe("cli/tui MemoryTui state machine and frame geometry", () => {
 				return frame.map(stripAnsi).join("\n");
 			};
 
-			// Level 1: CJK list + unindexed section
+			// Level 1: CJK list + MEMORY.md size in header + full-row selection highlight + unindexed section
+			const rawListFrame = tui.render(84, 24);
 			const listText = assertExactFrame(84, 24);
 			assert.ok(listText.includes("中文规则"));
+			assert.ok(listText.includes("MEMORY.md "));
 			assert.ok(listText.includes("unindexed (1)"));
+
+			// Verify SGR state keeps bg 48;5;237 active across EVERY cell of selected title & hook rows
+			const assertFullRowBg = (row, label) => {
+				let bg = "";
+				let inside = 0;
+				let i = 0;
+				// Strip outer left/right border chars (│)
+				const innerRow = row.replace(/^\x1b\[90m│\x1b\[39m/, "").replace(/\x1b\[90m│\x1b\[39m$/, "");
+				while (i < innerRow.length) {
+					if (innerRow[i] === "\x1b") {
+						const m = /^\x1b\[([0-9;]*)m/.exec(innerRow.slice(i));
+						if (m) {
+							const code = m[1];
+							if (code === "0" || code === "49") bg = "";
+							else if (code === "48;5;237") bg = code;
+							i += m[0].length;
+							continue;
+						}
+					}
+					assert.equal(bg, "48;5;237", `${label}: lost selection bg at index ${i} (${stripAnsi(innerRow)})`);
+					inside += 1;
+					i += 1;
+				}
+				assert.ok(inside > 0);
+			};
+			assertFullRowBg(rawListFrame[3], "selected title row");
+			assertFullRowBg(rawListFrame[4], "selected hook row");
 
 			// Filter & open detail
 			await tui.handleKey({ name: "char", ctrl: false, char: "中" });

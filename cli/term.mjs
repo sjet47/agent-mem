@@ -8,23 +8,28 @@ export function stripAnsi(text) {
 }
 
 export function createStyle(enabled = true) {
-	const wrap = (open, close = "\x1b[0m") =>
+	const wrap = (open, close) =>
 		enabled ? (text) => `${open}${text}${close}` : (text) => String(text);
+	const bgSelOpen = "\x1b[48;5;237m";
 	return {
 		enabled,
-		bold: wrap("\x1b[1m"),
-		dim: wrap("\x1b[2m"),
-		italic: wrap("\x1b[3m"),
-		underline: wrap("\x1b[4m"),
-		inverse: wrap("\x1b[7m"),
-		red: wrap("\x1b[31m"),
-		green: wrap("\x1b[32m"),
-		yellow: wrap("\x1b[33m"),
-		blue: wrap("\x1b[34m"),
-		magenta: wrap("\x1b[35m"),
-		cyan: wrap("\x1b[36m"),
-		gray: wrap("\x1b[90m"),
-		bgSelection: wrap("\x1b[48;5;237m"),
+		bold: wrap("\x1b[1m", "\x1b[22m"),
+		dim: wrap("\x1b[2m", "\x1b[22m"),
+		italic: wrap("\x1b[3m", "\x1b[23m"),
+		underline: wrap("\x1b[4m", "\x1b[24m"),
+		inverse: wrap("\x1b[7m", "\x1b[27m"),
+		red: wrap("\x1b[31m", "\x1b[39m"),
+		green: wrap("\x1b[32m", "\x1b[39m"),
+		yellow: wrap("\x1b[33m", "\x1b[39m"),
+		blue: wrap("\x1b[34m", "\x1b[39m"),
+		magenta: wrap("\x1b[35m", "\x1b[39m"),
+		cyan: wrap("\x1b[36m", "\x1b[39m"),
+		gray: wrap("\x1b[90m", "\x1b[39m"),
+		// Use specific background reset (\x1b[49m) and re-assert bg after any SGR 0
+		// so inner foreground/bold/dim codes never break the full-row highlight.
+		bgSelection: enabled
+			? (text) => `${bgSelOpen}${String(text).replace(/\x1b\[0m/g, `\x1b[0m${bgSelOpen}`)}\x1b[49m`
+			: (text) => String(text),
 	};
 }
 

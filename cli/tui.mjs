@@ -25,6 +25,7 @@ import {
 	fuzzyScore,
 	indexExistingTopic,
 	resolveEditorCommand,
+	safeFileSize,
 	sanitizeSlug,
 } from "./ops.mjs";
 import {
@@ -41,6 +42,7 @@ import {
 } from "./term.mjs";
 
 const TYPE_COL_WIDTH = 9;
+const INDEX_WARN_BYTES = 16_000;
 
 function plural(n, singular, pluralWord = `${singular}s`) {
 	return `${n} ${n === 1 ? singular : pluralWord}`;
@@ -78,6 +80,8 @@ export class MemoryTui {
 		this.finalizeDraft = options.finalizeDraft;
 		this.indexTopic = options.indexTopic;
 		this.ensureIndexFile = options.ensureIndexFile;
+		this.getIndexSize =
+			options.getIndexSize ?? ((dir) => safeFileSize(join(dir, MEMORY_INDEX_NAME)));
 		this.onExit = options.onExit ?? (() => {});
 		this.now = options.now ?? (() => Date.now());
 		this.style = options.style ?? createStyle(true);
@@ -87,6 +91,7 @@ export class MemoryTui {
 
 		// List state
 		this.topics = [];
+		this.indexSize = undefined;
 		this.query = "";
 		this.selectedIdx = 0;
 		this.listScroll = 0;
@@ -119,6 +124,7 @@ export class MemoryTui {
 	reloadTopics(preserveFile) {
 		const targetFile = preserveFile ?? this.selectedTopic()?.file;
 		this.topics = this.loadTopicsFor(this.project.memoryDir);
+		this.indexSize = this.getIndexSize(this.project.memoryDir);
 		this.armedDeleteFile = null;
 		const filtered = this.filteredTopics();
 		if (targetFile) {
@@ -674,10 +680,16 @@ export class MemoryTui {
 		}
 
 		// Header
-		const rightText = plural(filtered.length, "topic");
-		const leftBudget = Math.max(4, inner - displayWidth(rightText) - 3);
+		const countText = plural(filtered.length, "topic");
+		const hasIndexSize = this.indexSize !== undefined && inner >= 48;
+		const indexPlain = hasIndexSize ? `MEMORY.md ${formatBytes(this.indexSize)}` : "";
+		const rightPlain = hasIndexSize ? `${indexPlain} · ${countText}` : countText;
+		const rightStyled = hasIndexSize
+			? `${this.indexSize > INDEX_WARN_BYTES ? s.yellow(indexPlain) : s.dim(indexPlain)}${s.dim(` · ${countText}`)}`
+			: s.dim(countText);
+		const leftBudget = Math.max(4, inner - displayWidth(rightPlain) - 3);
 		const headerLeft = truncateRight(`amem · ${this.project.label}`, leftBudget);
-		const headerLine = ` ${s.bold(headerLeft)}${" ".repeat(Math.max(1, inner - displayWidth(headerLeft) - displayWidth(rightText) - 2))}${s.dim(rightText)} `;
+		const headerLine = ` ${s.bold(headerLeft)}${" ".repeat(Math.max(1, inner - displayWidth(headerLeft) - displayWidth(rightPlain) - 2))}${rightStyled} `;
 
 		// Footer rows
 		const footerRows = [];
